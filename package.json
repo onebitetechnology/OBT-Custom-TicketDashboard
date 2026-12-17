@@ -1,6 +1,6 @@
 {
   "name": "onebite-ticket-display-desktop",
-  "version": "3.0.0-beta.3",
+  "version": "3.0.0-beta.4",
   "description": "Installable desktop wrapper for the One Bite ticket display",
   "main": "main.js",
   "author": "One Bite Technology",
@@ -14,7 +14,7 @@
     "check:syntax": "node --check main.js && node --check preload.js && node --check app/server.js && node --check app/ticket-display.js && node --check app/lib/repairdesk-request-control.js && node --check lib/electron-security.js && node --check build/after-pack.js && node --check scripts/local-build.js && node --check scripts/verify-electron-fuses.js",
     "security:audit": "npm audit --audit-level=moderate",
     "security:signatures": "npm audit signatures",
-    "test:unit": "node --test test/shared-auth.test.js test/config-persistence.test.js test/electron-security.test.js test/repairdesk-request-control.test.js",
+    "test:unit": "node --test test/retirement.test.js test/shared-auth.test.js test/config-persistence.test.js test/electron-security.test.js test/repairdesk-request-control.test.js",
     "dist": "electron-builder",
     "dist:mac": "electron-builder --mac dmg zip",
     "dist:mac:local": "node scripts/local-build.js mac",
@@ -26,12 +26,12 @@
     "test": "npm run check:syntax && npm run test:unit && npm run security:smoke"
   },
   "dependencies": {
-    "electron-updater": "6.8.9"
+    "electron-updater": "6.8.11"
   },
   "devDependencies": {
     "@electron/fuses": "2.1.3",
-    "electron": "43.1.0",
-    "electron-builder": "26.15.3"
+    "electron": "43.10.0",
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "ca.onebitetechnology.ticketdisplay",
@@ -124,5 +124,11 @@
         "repo": "OBT-Custom-TicketDashboard"
       }
     ]
+  },
+  "overrides": {
+    "semver@7": "7.8.6",
+    "minimatch@>=7": "11.0.13",
+    "tar": "8.1.9",
+    "glob": "15.0.5"
   }
 }

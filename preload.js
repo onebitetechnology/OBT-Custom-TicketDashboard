@@ -1,6 +1,8 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('desktopApp', {
+  checkRetirement: () => ipcRenderer.invoke('retirement:check'),
+  emailRetirement: () => ipcRenderer.invoke('retirement:email'),
   getMetadata: () => ipcRenderer.invoke('app:get-metadata'),
   listDisplays: () => ipcRenderer.invoke('app:list-displays'),
   applyWindowPreferences: (preferences) => ipcRenderer.invoke('window:apply-preferences', preferences),

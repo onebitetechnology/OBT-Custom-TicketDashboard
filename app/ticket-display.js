@@ -3541,3 +3541,25 @@ startClock();
 startUpdatePromptPolling();
 loadSavedPreferences().catch(() => {});
 loadFeed();
+
+// Keep the board running behind the notice and uncover unattended displays.
+if (window.desktopApp?.checkRetirement) {
+  const notice = qs('retirement');
+  const check = async () => {
+    if (document.hidden || notice.open || isSettingsOpen()) return;
+    if (!await window.desktopApp.checkRetirement()) return;
+    notice.showModal();
+    const timer = setTimeout(() => notice.close(), 90000);
+    notice.addEventListener('close', () => clearTimeout(timer), { once: true });
+  };
+  qs('retirement-close').addEventListener('click', () => notice.close());
+  qs('retirement-email').addEventListener('click', () => {
+    window.desktopApp.emailRetirement().catch(() => {
+      qs('retirement-email').textContent = 'Email jeff@onebitetechnology.ca';
+    });
+  });
+  const checkWhenReady = () => check().catch(() => console.warn('Unable to check retirement notice.'));
+  checkWhenReady();
+  setInterval(checkWhenReady, 60000);
+  document.addEventListener('visibilitychange', checkWhenReady);
+}

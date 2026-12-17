@@ -760,6 +760,25 @@ const handleTrustedIpc = createTrustedIpcHandler({
   isAllowedNavigation: isAllowedAppNavigation,
 });
 
+const { noticeFor } = require('./lib/retirement');
+let lastNoticeDay;
+handleTrustedIpc('retirement:check', () => {
+  const file = path.join(getDataDir(), 'retirement-notice-day.txt');
+  if (!lastNoticeDay) {
+    try { lastNoticeDay = fs.readFileSync(file, 'utf8').trim(); }
+    catch { lastNoticeDay = ''; }
+  }
+  const day = noticeFor(new Date(), lastNoticeDay);
+  if (!day) return false;
+  lastNoticeDay = day;
+  try { fs.writeFileSync(file, day, { mode: 0o600 }); }
+  catch { console.warn('Could not save the retirement notice date.'); }
+  return true;
+});
+
+handleTrustedIpc('retirement:email', () =>
+  shell.openExternal('mailto:jeff@onebitetechnology.ca?subject=Please%20keep%20Ticket%20Board%20available'));
+
 handleTrustedIpc('app:get-metadata', () => {
   const currentDisplay = mainWindow ? screen.getDisplayMatching(mainWindow.getBounds()) : null;
   return {

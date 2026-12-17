@@ -4102,3 +4102,24 @@ body.extra-compact-display.force-vertical .schedule-day {
   font-size: 12px;
   font-family: var(--mono);
 }
+
+#retirement {
+  margin: auto;
+  width: min(35rem, 90vw);
+  max-height: 90vh;
+  overflow: auto;
+  background: #111827;
+  color: white;
+  border: 1px solid #64748b;
+  border-top: 6px solid #2563eb;
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 32px);
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#retirement::backdrop { background: rgb(0 0 0 / 55%); }
+#retirement h2 { margin: 0; line-height: 1.2; font-size: 26px; }
+#retirement div { display: flex; flex-wrap: wrap; gap: 12px; }
+#retirement-email { background: #1d4ed8; color: white; }
+#retirement-close { color: white; background: #334155; }

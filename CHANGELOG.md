@@ -2,6 +2,12 @@
 
 All notable changes to One Bite Ticket Display Desktop should be recorded in this file.
 
+## v3.0.0-beta.4
+
+The standalone Windows and Mac Ticket Board is scheduled to retire on December 31, 2026. To request continued access, email jeff@onebitetechnology.ca before December 31. Staff Hub will stay available.
+
+This Windows beta adds a daily reminder at 8 a.m. local time or the next time the app opens that day. It leaves existing settings and ticket access intact. Mac installations cannot receive automatic updates.
+
 ## v3.0.0-beta.3
 
 - Corrected the unsigned Windows beta build command for PowerShell-based GitHub runners so the Windows-only prerelease can be packaged and uploaded.
